@@ -10,7 +10,7 @@ description: "Run and troubleshoot tagteam, the wrapper that keeps one Claude Co
 ## Commands
 
 - `tagteam status`: accounts, email, limit and reset time, `[in use]`, last problems from `events.log`. Start here.
-- `tagteam add NAME` / `tagteam login NAME`: browser login for a new or expired account. It needs the user in front of the browser: say so, run it once, do not loop on it.
+- `tagteam add NAME [--email ADDR]` / `tagteam login NAME [--email ADDR]`: browser login for a new or expired account (`--email` pre-fills the login page and avoids landing on the account the browser already knows). It needs the user in front of the browser: say so, run it once, do not loop on it.
 - `tagteam unblock [NAME]`: forget a recorded limit.
 - `tagteam remove NAME`: logs out and deletes the account folder safely.
 - `tagteam use NAME`: start a session on a given account.
