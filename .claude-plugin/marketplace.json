@@ -1,0 +1,14 @@
+{
+  "name": "tagteam",
+  "description": "tagteam: one Claude Code session across several Claude accounts.",
+  "owner": {
+    "name": "kilworks"
+  },
+  "plugins": [
+    {
+      "name": "tagteam",
+      "source": "./",
+      "description": "Skill to run and troubleshoot tagteam (several Claude accounts, one session)."
+    }
+  ]
+}

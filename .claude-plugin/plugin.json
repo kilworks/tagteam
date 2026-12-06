@@ -1,0 +1,9 @@
+{
+  "name": "tagteam",
+  "version": "1.0.0",
+  "description": "Skill to run and troubleshoot tagteam: one Claude Code session across several Claude accounts, switching when a usage limit is hit.",
+  "author": { "name": "kilworks" },
+  "repository": "https://github.com/kilworks/tagteam",
+  "license": "MIT",
+  "keywords": ["accounts", "usage-limit", "rotation", "resume"]
+}
