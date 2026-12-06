@@ -302,9 +302,10 @@ Separate config folders avoid all of that, and give parallel sessions on differe
 | The tests can fail | Five mutations, each caught by at least one test: detection disabled, a stale hook report replayed on relaunch, a deletion that follows junctions, account keys leaking into your config, no hook. |
 | Real Claude Code, no login | Claude Code 2.1.337 on Windows, account folder linked to a real `~/.claude`: `claude mcp list` sees the user MCP servers, `claude plugin list` sees the installed plugins, `claude auth status` reports `loggedIn: false` (no login inherited). The real config was unchanged afterwards. |
 | Real switch between two real accounts | Windows, two accounts in different organizations, print mode, Haiku. A code word was given on account 1, then a real-shaped limit line was appended to its transcript after the real turn, so no quota was burnt. tagteam blocked account 1, resumed the same session on account 2 with `--resume` and the carried effort level, and account 2 answered with the code word. stdout held only that final answer. Removing both accounts logged them out and left the base config, its login and its MCP servers unchanged. |
+| Linux | The same 23 tests pass on Linux (WSL2, Python 3.12): symlinks instead of junctions, process tree stopped with `SIGTERM` then `SIGKILL`. |
 | Hooks add up | With `--settings` on Claude Code 2.1.337, the injected `SessionStart` hook ran together with the user's own `SessionStart` hooks. |
 
-Not run yet: an interactive TUI switch on the real binary (covered by the fake only; a private predecessor of this tool ran the same kill-and-resume loop daily on Windows), and real runs on macOS and Linux. The code paths for them exist (symlinks, `termios`, process tree from `ps`, keychain separation done by Claude Code). Reports are welcome.
+Not run yet: an interactive TUI switch on the real binary (covered by the fake only; a private predecessor of this tool ran the same kill-and-resume loop daily on Windows), a run against real Claude Code on Linux, and anything on macOS (keychain separation is done by Claude Code itself). Reports are welcome.
 
 ## Limitations
 
