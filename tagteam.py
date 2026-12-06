@@ -1086,7 +1086,7 @@ def main(argv=None):
         print(HELP)
         return 0
     if head == "--version" and not rest:
-        print(f"tagteam {__version__}")
+        print(f"tagteam {__version__}", flush=True)  # else it prints after claude
         return subprocess.call(claude_cmd() + ["--version"])
     commands = {"add": (-1, lambda: cmd_login(rest[0], True, rest[1:])),
                 "login": (-1, lambda: cmd_login(rest[0], False, rest[1:])),
