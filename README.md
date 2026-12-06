@@ -36,7 +36,7 @@ tagteam add personal     # then the second one
 tagteam use work         # open each account once and answer its first-run prompts
 ```
 
-If the browser logs you straight back into the account you already added, sign out of claude.ai first or open the login link in a private window. `tagteam add` warns you when two names point to the same account.
+Add `--email you@example.com` to pre-fill the login page. If the browser logs you straight back into the account you already added, sign out of claude.ai first or open the login link in a private window. `tagteam add` warns you when two names point to the same account.
 
 ## Use
 
@@ -54,8 +54,8 @@ tagteam status
 |---|---|
 | `tagteam [claude options] [prompt]` | Start or resume a session with rotation |
 | `tagteam use NAME [...]` | Same, starting on account `NAME` |
-| `tagteam add NAME` | Log in a new account |
-| `tagteam login NAME` | Log an account in again (expired login) |
+| `tagteam add NAME [--email ADDR]` | Log in a new account |
+| `tagteam login NAME [--email ADDR]` | Log an account in again (expired login) |
 | `tagteam status` | Accounts, limits, recent problems |
 | `tagteam unblock [NAME]` | Forget a recorded limit, for example after buying more usage |
 | `tagteam remove NAME` | Log out and delete an account |

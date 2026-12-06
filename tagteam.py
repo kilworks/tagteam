@@ -967,7 +967,7 @@ def claude_relaunch_flags(argv):
 
 
 # ---------- commands ----------
-def cmd_login(name, new):
+def cmd_login(name, new, extra=()):
     check_name(name)
     ensure_vault()
     if new and identity(name):
@@ -978,7 +978,7 @@ def cmd_login(name, new):
         sync_links(account_dir(name))
         if not others_on(name):
             build_config(name)  # your onboarding and settings, so login does not start from a blank Claude Code
-    subprocess.call(claude_cmd() + ["auth", "login"], env=child_env(name))
+    subprocess.call(claude_cmd() + ["auth", "login", *extra], env=child_env(name))  # extra: --email ADDRESS...
     me = identity(name)
     if not me:
         raise SystemExit(f"login did not complete. Try again: tagteam login {name}")
@@ -1063,8 +1063,8 @@ When the session hits a usage limit, it moves to the next free account and resum
 
   tagteam [claude options] [prompt]   start or resume a session (same options as claude)
   tagteam use NAME [claude options]   same, starting on account NAME
-  tagteam add NAME                    log in a new account (opens your browser)
-  tagteam login NAME                  log an account in again (expired login...)
+  tagteam add NAME [--email ADDR]     log in a new account (opens your browser)
+  tagteam login NAME [--email ADDR]   log an account in again (expired login...)
   tagteam status                      accounts, limits, recent problems
   tagteam unblock [NAME]              forget a recorded limit (after buying more usage...)
   tagteam remove NAME                 log out and delete an account
@@ -1088,10 +1088,11 @@ def main(argv=None):
     if head == "--version" and not rest:
         print(f"tagteam {__version__}")
         return subprocess.call(claude_cmd() + ["--version"])
-    commands = {"add": (1, lambda: cmd_login(rest[0], True)), "login": (1, lambda: cmd_login(rest[0], False)),
+    commands = {"add": (-1, lambda: cmd_login(rest[0], True, rest[1:])),
+                "login": (-1, lambda: cmd_login(rest[0], False, rest[1:])),
                 "remove": (1, lambda: cmd_remove(rest[0])), "status": (0, cmd_status), "list": (0, cmd_status),
                 "unblock": (None, lambda: cmd_unblock(*rest[:1]))}
-    if head in commands and commands[head][0] in (None, len(rest)):
+    if head in commands and (commands[head][0] in (None, len(rest)) or commands[head][0] == -1 and rest):
         return commands[head][1]()
     if head == "use" and rest:
         check_name(rest[0])

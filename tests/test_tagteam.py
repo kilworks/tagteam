@@ -89,6 +89,11 @@ class TestAccounts(Base):
         self.assertNotIn("cachedGrowthBookFeatures", cfg)
         self.assertEqual(cr.identity("a")["accountUuid"], "uuid-a")
 
+    def test_login_options_reach_claude(self):
+        with redirect_stdout(io.StringIO()):
+            cr.main(["add", "a", "--email", "me@example.com"])
+        self.assertEqual(self.calls()[-1]["args"], ["auth", "login", "--email", "me@example.com"])
+
     def test_remove_never_touches_shared_content(self):
         self.add("a")
         with redirect_stdout(io.StringIO()):
